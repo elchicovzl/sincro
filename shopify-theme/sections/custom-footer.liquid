@@ -1,0 +1,181 @@
+<footer class="sincro-footer">
+  <div class="sincro-footer__grid">
+    <!-- Brand Column -->
+    <div class="sincro-footer__brand">
+      <a href="/" class="sincro-footer__logo">
+        <span class="material-symbols-outlined" style="font-size: 2.25rem;">watch</span>
+        <span class="sincro-footer__logo-text">{{ section.settings.logo_text }}</span>
+      </a>
+      <p class="sincro-footer__tagline">{{ section.settings.tagline }}</p>
+      <div class="sincro-footer__social">
+        {% for block in section.blocks %}
+          {% if block.type == 'social_link' %}
+            <a href="{{ block.settings.url }}" class="sincro-footer__social-link" aria-label="{{ block.settings.icon }}" {{ block.shopify_attributes }}>
+              <span class="material-symbols-outlined" style="font-size: 1.25rem;">{{ block.settings.icon }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Link Columns -->
+    {% for block in section.blocks %}
+      {% if block.type == 'link_column' %}
+        <div {{ block.shopify_attributes }}>
+          <h5 class="sincro-footer__col-title">{{ block.settings.title }}</h5>
+          <ul class="sincro-footer__links">
+            {% assign links = block.settings.menu.links %}
+            {% for link in links %}
+              <li><a href="{{ link.url }}" class="sincro-footer__link">{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <!-- Contact Column -->
+    {% for block in section.blocks %}
+      {% if block.type == 'contact' %}
+        <div {{ block.shopify_attributes }}>
+          <h5 class="sincro-footer__col-title">{{ block.settings.title }}</h5>
+          <ul class="sincro-footer__contact-list">
+            {% if block.settings.address != blank %}
+              <li class="sincro-footer__contact-item">
+                <span class="material-symbols-outlined sincro-footer__contact-icon">location_on</span>
+                <span>{{ block.settings.address }}</span>
+              </li>
+            {% endif %}
+            {% if block.settings.email != blank %}
+              <li class="sincro-footer__contact-item">
+                <span class="material-symbols-outlined sincro-footer__contact-icon">mail</span>
+                <span>{{ block.settings.email }}</span>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="sincro-footer__bottom">
+    <p>{{ section.settings.copyright }}</p>
+    <div class="sincro-footer__legal">
+      {% if section.settings.privacy_link != blank %}
+        <a href="{{ section.settings.privacy_link }}" class="sincro-footer__legal-link">Privacy Policy</a>
+      {% endif %}
+      {% if section.settings.terms_link != blank %}
+        <a href="{{ section.settings.terms_link }}" class="sincro-footer__legal-link">Terms of Service</a>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Sincro Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "Sincro"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Defining the future of horology through uncompromising craftsmanship and avant-garde design."
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright Text",
+      "default": "© 2024 Sincro Horology. All rights reserved."
+    },
+    {
+      "type": "url",
+      "id": "privacy_link",
+      "label": "Privacy Policy Link"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Terms of Service Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social_link",
+      "name": "Social Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Material Icon Name",
+          "default": "share",
+          "info": "e.g. share, camera, movie"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    },
+    {
+      "type": "link_column",
+      "name": "Link Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Collections"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact Info",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column Title",
+          "default": "Contact"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Address",
+          "default": "Avenue de l'Horlogerie 12, Geneva, Switzerland"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email",
+          "default": "concierge@sincro.com"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sincro Footer",
+      "blocks": [
+        { "type": "social_link", "settings": { "icon": "share" } },
+        { "type": "social_link", "settings": { "icon": "camera" } },
+        { "type": "social_link", "settings": { "icon": "movie" } },
+        { "type": "link_column", "settings": { "title": "Collections" } },
+        { "type": "link_column", "settings": { "title": "Support" } },
+        { "type": "contact", "settings": { "title": "Contact" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

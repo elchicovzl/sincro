@@ -1,0 +1,146 @@
+<section class="sincro-collections">
+  <div class="sincro-collections__header">
+    <h2 class="sincro-collections__title">{{ section.settings.heading }}</h2>
+    <p class="sincro-collections__subtitle">{{ section.settings.description }}</p>
+  </div>
+
+  <div class="sincro-collections__grid">
+    {% assign collection_index = 0 %}
+
+    {% for collection in collections limit: section.settings.max_collections %}
+      {% assign collection_index = forloop.index %}
+
+      {% if forloop.index <= 2 %}
+        {%- comment -%} Hero-style full-width cards for first 2 collections {%- endcomment -%}
+        <a href="{{ collection.url }}" class="sincro-collections__hero {% if forloop.index == 2 %}sincro-collections__hero--right{% endif %}">
+          <div
+            class="sincro-collections__hero-bg"
+            {% if collection.image %}
+              style="background-image: url('{{ collection.image | image_url: width: 1600 }}');"
+            {% endif %}
+          ></div>
+          <div class="sincro-collections__hero-overlay"></div>
+          <div class="sincro-collections__hero-content">
+            <span class="sincro-collections__hero-badge">{{ collection.metafields.custom.badge | default: 'Collection' }}</span>
+            <h3 class="sincro-collections__hero-title">{{ collection.title }}</h3>
+            <p class="sincro-collections__hero-desc">{{ collection.description | strip_html | truncate: 160 }}</p>
+            <span class="sincro-collections__hero-btn">
+              View Collection
+              <span class="material-symbols-outlined sincro-collections__hero-btn-arrow">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+
+      {% elsif forloop.index == 3 %}
+        {%- comment -%} Start secondary grid for collections 3+ {%- endcomment -%}
+        <div class="sincro-collections__secondary-grid">
+          <a href="{{ collection.url }}" class="sincro-collections__card">
+            <div
+              class="sincro-collections__card-bg"
+              {% if collection.image %}
+                style="background-image: url('{{ collection.image | image_url: width: 800 }}');"
+              {% endif %}
+            ></div>
+            <div class="sincro-collections__card-overlay"></div>
+            <div class="sincro-collections__card-content">
+              <h3 class="sincro-collections__card-title">{{ collection.title }}</h3>
+              <p class="sincro-collections__card-desc">{{ collection.description | strip_html | truncate: 80 }}</p>
+              <span class="sincro-collections__card-btn">Explore Series</span>
+            </div>
+          </a>
+
+      {% elsif forloop.index > 3 %}
+          <a href="{{ collection.url }}" class="sincro-collections__card">
+            <div
+              class="sincro-collections__card-bg"
+              {% if collection.image %}
+                style="background-image: url('{{ collection.image | image_url: width: 800 }}');"
+              {% endif %}
+            ></div>
+            <div class="sincro-collections__card-overlay"></div>
+            <div class="sincro-collections__card-content">
+              <h3 class="sincro-collections__card-title">{{ collection.title }}</h3>
+              <p class="sincro-collections__card-desc">{{ collection.description | strip_html | truncate: 80 }}</p>
+              <span class="sincro-collections__card-btn">Explore Series</span>
+            </div>
+          </a>
+      {% endif %}
+
+      {% if forloop.last and collection_index >= 3 %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% comment %} Placeholder cards when no collections exist {% endcomment %}
+    {% if collections.size == 0 %}
+      {% for i in (1..4) %}
+        {% if i <= 2 %}
+          <div class="sincro-collections__hero {% if i == 2 %}sincro-collections__hero--right{% endif %}">
+            <div class="sincro-collections__hero-bg sincro-collections__placeholder-bg"></div>
+            <div class="sincro-collections__hero-overlay"></div>
+            <div class="sincro-collections__hero-content">
+              <span class="sincro-collections__hero-badge">Collection</span>
+              <h3 class="sincro-collections__hero-title">Collection {{ i }}</h3>
+              <p class="sincro-collections__hero-desc">Add collections in your Shopify admin to see them displayed here.</p>
+              <span class="sincro-collections__hero-btn">
+                View Collection
+                <span class="material-symbols-outlined sincro-collections__hero-btn-arrow">arrow_forward</span>
+              </span>
+            </div>
+          </div>
+        {% elsif i == 3 %}
+          <div class="sincro-collections__secondary-grid">
+            <div class="sincro-collections__card">
+              <div class="sincro-collections__card-bg sincro-collections__placeholder-bg"></div>
+              <div class="sincro-collections__card-overlay"></div>
+              <div class="sincro-collections__card-content">
+                <h3 class="sincro-collections__card-title">Collection {{ i }}</h3>
+                <p class="sincro-collections__card-desc">Add a collection to display here.</p>
+                <span class="sincro-collections__card-btn">Explore Series</span>
+              </div>
+            </div>
+        {% elsif i == 4 %}
+            <div class="sincro-collections__card">
+              <div class="sincro-collections__card-bg sincro-collections__placeholder-bg"></div>
+              <div class="sincro-collections__card-overlay"></div>
+              <div class="sincro-collections__card-content">
+                <h3 class="sincro-collections__card-title">Collection {{ i }}</h3>
+                <p class="sincro-collections__card-desc">Add a collection to display here.</p>
+                <span class="sincro-collections__card-btn">Explore Series</span>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sincro Collection List",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Collections"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Precision engineering meets timeless luxury. Explore our curated series of masterpieces designed for those who appreciate the art of time."
+    },
+    {
+      "type": "range",
+      "id": "max_collections",
+      "label": "Maximum collections to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

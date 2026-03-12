@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "sincro_collection_list": {
+      "type": "sincro-collection-list",
+      "settings": {
+        "heading": "Our Collections",
+        "description": "Precision engineering meets timeless luxury. Explore our curated series of masterpieces designed for those who appreciate the art of time.",
+        "max_collections": 4
+      }
+    }
+  },
+  "order": [
+    "sincro_collection_list"
+  ]
+}

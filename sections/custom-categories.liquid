@@ -1,0 +1,102 @@
+<section class="sincro-categories">
+  <div class="sincro-categories__header">
+    <div>
+      <h2 class="sincro-categories__title">{{ section.settings.heading }}</h2>
+      <p class="sincro-categories__subtitle">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="sincro-categories__arrows">
+      <button class="sincro-categories__arrow" aria-label="Previous">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <button class="sincro-categories__arrow" aria-label="Next">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sincro-categories__grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'category' %}
+        <div class="sincro-categories__card" {{ block.shopify_attributes }}>
+          <div
+            class="sincro-categories__card-bg"
+            style="background-image: linear-gradient(0deg, rgba(34,25,16,0.8) 0%, transparent 60%), url('{{ block.settings.image | image_url: width: 800 }}');"
+          ></div>
+          <div class="sincro-categories__card-content">
+            <h3 class="sincro-categories__card-title">{{ block.settings.title }}</h3>
+            <p class="sincro-categories__card-desc">{{ block.settings.description }}</p>
+            <a href="{{ block.settings.link }}" class="sincro-categories__card-link">
+              {{ block.settings.link_text }} <span class="material-symbols-outlined" style="font-size: 0.875rem;">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sincro Categories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Categories"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Tailored for every lifestyle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Classic"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Timeless elegance for the modern gentleman."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text",
+          "default": "Shop Classic"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sincro Categories",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Classic", "description": "Timeless elegance for the modern gentleman.", "link_text": "Shop Classic" } },
+        { "type": "category", "settings": { "title": "Sport", "description": "Built for performance and resilience.", "link_text": "Shop Sport" } },
+        { "type": "category", "settings": { "title": "Smart", "description": "Advanced technology meets horological design.", "link_text": "Shop Smart" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "custom-hero": {
+      "type": "custom-hero",
+      "settings": {
+        "badge_text": "Masterpiece 2024",
+        "heading": "Precision in Every Second",
+        "description": "Experience the pinnacle of luxury with Sincro's hand-crafted timepieces. Where heritage meets modern engineering.",
+        "primary_button_text": "Explore Collection",
+        "secondary_button_text": "View Details"
+      }
+    },
+    "custom-categories": {
+      "type": "custom-categories",
+      "settings": {
+        "heading": "Categories",
+        "subheading": "Tailored for every lifestyle"
+      },
+      "blocks": {
+        "classic": {
+          "type": "category",
+          "settings": {
+            "title": "Classic",
+            "description": "Timeless elegance for the modern gentleman.",
+            "link_text": "Shop Classic"
+          }
+        },
+        "sport": {
+          "type": "category",
+          "settings": {
+            "title": "Sport",
+            "description": "Built for performance and resilience.",
+            "link_text": "Shop Sport"
+          }
+        },
+        "smart": {
+          "type": "category",
+          "settings": {
+            "title": "Smart",
+            "description": "Advanced technology meets horological design.",
+            "link_text": "Shop Smart"
+          }
+        }
+      },
+      "block_order": ["classic", "sport", "smart"]
+    },
+    "custom-featured": {
+      "type": "custom-featured-collection",
+      "settings": {
+        "heading": "The Artisan Series",
+        "description": "Meticulously assembled by our master watchmakers, each piece in the Artisan Series tells a unique story of dedication and skill.",
+        "products_to_show": 4
+      }
+    },
+    "custom-why": {
+      "type": "custom-why-sincro",
+      "settings": {
+        "badge_number": "25",
+        "badge_label": "Years of Heritage",
+        "heading": "Why Sincro?"
+      },
+      "blocks": {
+        "precision": {
+          "type": "feature",
+          "settings": {
+            "icon": "precision_manufacturing",
+            "title": "Unmatched Precision",
+            "description": "Our movements are engineered to within 0.001mm of accuracy, ensuring your time is always perfect."
+          }
+        },
+        "materials": {
+          "type": "feature",
+          "settings": {
+            "icon": "diamond",
+            "title": "Premium Materials",
+            "description": "From Grade 5 Titanium to sapphire crystal, we only use the finest materials for longevity and luxury."
+          }
+        },
+        "support": {
+          "type": "feature",
+          "settings": {
+            "icon": "auto_fix",
+            "title": "Lifetime Support",
+            "description": "Every Sincro timepiece comes with a global lifetime warranty and dedicated servicing network."
+          }
+        }
+      },
+      "block_order": ["precision", "materials", "support"]
+    },
+    "custom-newsletter": {
+      "type": "custom-newsletter",
+      "settings": {
+        "heading": "Join the inner circle",
+        "description": "Be the first to receive exclusive access to limited edition drops and horological insights.",
+        "placeholder": "Your email address",
+        "button_text": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "custom-hero",
+    "custom-categories",
+    "custom-featured",
+    "custom-why",
+    "custom-newsletter"
+  ]
+}

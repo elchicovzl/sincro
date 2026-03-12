@@ -1,0 +1,66 @@
+<section class="sincro-newsletter">
+  <div class="sincro-newsletter__inner">
+    <div class="sincro-newsletter__skew"></div>
+    <div class="sincro-newsletter__content">
+      <div class="sincro-newsletter__text">
+        <h2 class="sincro-newsletter__title">{{ section.settings.heading }}</h2>
+        <p class="sincro-newsletter__desc">{{ section.settings.description }}</p>
+      </div>
+      <div class="sincro-newsletter__form-wrap">
+        {% form 'customer', id: 'sincro-newsletter' %}
+          <input type="hidden" name="contact[tags]" value="newsletter" />
+          <div class="sincro-newsletter__form">
+            <input
+              type="email"
+              name="contact[email]"
+              class="sincro-newsletter__input"
+              placeholder="{{ section.settings.placeholder }}"
+              required
+              aria-label="Email address"
+            />
+            <button type="submit" class="sincro-newsletter__submit">
+              {{ section.settings.button_text }}
+            </button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sincro Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the inner circle"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Be the first to receive exclusive access to limited edition drops and horological insights."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email Placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sincro Newsletter"
+    }
+  ]
+}
+{% endschema %}

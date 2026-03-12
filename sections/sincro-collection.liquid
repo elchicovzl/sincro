@@ -1,0 +1,115 @@
+<section class="sincro-collection">
+  <!-- Breadcrumbs -->
+  <nav class="sincro-collection__breadcrumbs">
+    <a href="/" class="sincro-collection__breadcrumb-link">Home</a>
+    <span class="material-symbols-outlined sincro-collection__breadcrumb-sep">chevron_right</span>
+    <a href="/collections" class="sincro-collection__breadcrumb-link">Collections</a>
+    <span class="material-symbols-outlined sincro-collection__breadcrumb-sep">chevron_right</span>
+    <span class="sincro-collection__breadcrumb-current">{{ collection.title }}</span>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="sincro-collection__hero">
+    <div class="sincro-collection__hero-bg">
+      <div class="sincro-collection__hero-overlay"></div>
+      {% if collection.image %}
+        <img
+          src="{{ collection.image | image_url: width: 1600 }}"
+          alt="{{ collection.title | escape }}"
+          class="sincro-collection__hero-img"
+          loading="eager"
+        />
+      {% endif %}
+    </div>
+    <div class="sincro-collection__hero-content">
+      <span class="sincro-collection__hero-badge">{{ collection.metafields.custom.badge | default: 'Signature Collection' }}</span>
+      <h1 class="sincro-collection__hero-title">{{ collection.title }}</h1>
+      <p class="sincro-collection__hero-desc">{{ collection.description | strip_html | truncate: 200 }}</p>
+      <a href="#sincro-products" class="sincro-collection__hero-btn">
+        Explore All
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Product Count -->
+  <div class="sincro-collection__count" id="sincro-products">
+    <p>Showing {{ collection.products_count }} {{ collection.title }} timepieces</p>
+  </div>
+
+  <!-- Product Grid -->
+  {% paginate collection.products by section.settings.products_per_page %}
+    <div class="sincro-collection__grid">
+      {% for product in collection.products %}
+        <a href="{{ product.url }}" class="sincro-collection__product">
+          <div class="sincro-collection__product-image-wrap">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | image_url: width: 600 }}"
+                alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                class="sincro-collection__product-image"
+                loading="lazy"
+              />
+            {% else %}
+              <div class="sincro-collection__product-placeholder">
+                <span class="material-symbols-outlined" style="font-size: 3rem; color: #94a3b8;">watch</span>
+              </div>
+            {% endif %}
+            <button
+              class="sincro-collection__product-wishlist"
+              aria-label="Add to wishlist"
+              onclick="event.preventDefault(); event.stopPropagation();"
+            >
+              <span class="material-symbols-outlined">favorite</span>
+            </button>
+          </div>
+          <div class="sincro-collection__product-info">
+            <span class="sincro-collection__product-type">{{ product.type }}</span>
+            <h3 class="sincro-collection__product-title">{{ product.title }}</h3>
+            <p class="sincro-collection__product-desc">{{ product.description | strip_html | truncate: 80 }}</p>
+            <div class="sincro-collection__product-footer">
+              <span class="sincro-collection__product-price">{{ product.price | money }}</span>
+              <button
+                class="sincro-collection__product-cart-btn"
+                aria-label="Add to cart"
+                onclick="event.preventDefault(); event.stopPropagation();"
+              >
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+              </button>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div class="sincro-collection__pagination">
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}" class="sincro-collection__load-more">
+            Load More Timepieces
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Sincro Collection",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

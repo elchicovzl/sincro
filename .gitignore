@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Shopify CLI
+.shopify/
+
+# Claude Code
+.claude/
+
+# Node modules (if using build tools)
+node_modules/
+
+# Shopify theme settings (store-specific data, changes per environment)
+config/settings_data.json
+
+# Reference / design files (not part of the theme)
+screen.png
+code.html

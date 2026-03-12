@@ -1,0 +1,141 @@
+<header class="sincro-header">
+  <div class="sincro-header__inner">
+    <div class="sincro-header__left">
+      <a href="/" class="sincro-header__logo">
+        {% if section.settings.logo_image %}
+          <img
+            src="{{ section.settings.logo_image | image_url: height: 40 }}"
+            alt="{{ shop.name }}"
+            class="sincro-header__logo-img"
+            height="40"
+            loading="eager"
+          />
+        {% else %}
+          <span class="material-symbols-outlined sincro-header__logo-icon">watch</span>
+          <span class="sincro-header__logo-text">{{ section.settings.logo_text }}</span>
+        {% endif %}
+      </a>
+      <nav class="sincro-header__nav">
+        {% for block in section.blocks %}
+          {% if block.type == 'nav_link' %}
+            <a href="{{ block.settings.link }}" class="sincro-header__nav-link">
+              {{ block.settings.label }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="sincro-header__right">
+      <div class="sincro-header__search">
+        <span class="material-symbols-outlined sincro-header__search-icon">search</span>
+        <input
+          type="text"
+          class="sincro-header__search-input"
+          placeholder="{{ section.settings.search_placeholder }}"
+        />
+      </div>
+
+      <a href="/cart" class="sincro-header__icon-btn">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        {% if cart.item_count > 0 %}
+          <span class="sincro-header__cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+
+      <a href="/account" class="sincro-header__icon-btn">
+        <span class="material-symbols-outlined">person</span>
+      </a>
+
+      <button class="sincro-header__mobile-toggle" aria-label="Menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="sincro-header__mobile-nav" id="sincro-mobile-nav">
+    {% for block in section.blocks %}
+      {% if block.type == 'nav_link' %}
+        <a href="{{ block.settings.link }}" class="sincro-header__mobile-link">
+          {{ block.settings.label }}
+        </a>
+      {% endif %}
+    {% endfor %}
+    <div class="sincro-header__mobile-search">
+      <span class="material-symbols-outlined sincro-header__search-icon">search</span>
+      <input
+        type="text"
+        class="sincro-header__search-input"
+        placeholder="{{ section.settings.search_placeholder }}"
+        style="width: 100%;"
+      />
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.querySelector('.sincro-header__mobile-toggle');
+    var mobileNav = document.getElementById('sincro-mobile-nav');
+    if (toggle && mobileNav) {
+      toggle.addEventListener('click', function () {
+        mobileNav.classList.toggle('is-open');
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Sincro Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text (fallback)",
+      "default": "Sincro"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Search models..."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Navigation Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Collections"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sincro Header",
+      "blocks": [
+        { "type": "nav_link", "settings": { "label": "Colecciones" } },
+        { "type": "nav_link", "settings": { "label": "Hombre" } },
+        { "type": "nav_link", "settings": { "label": "Mujer" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

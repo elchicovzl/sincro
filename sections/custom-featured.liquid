@@ -1,0 +1,94 @@
+<section class="sincro-featured">
+  <div class="sincro-featured__header">
+    <h2 class="sincro-featured__title">{{ section.settings.heading }}</h2>
+    <p class="sincro-featured__subtitle">{{ section.settings.description }}</p>
+  </div>
+
+  <div class="sincro-featured__grid">
+    {% if section.settings.collection != blank %}
+      {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+        <div class="sincro-product-card">
+          <div class="sincro-product-card__image-wrap">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | image_url: width: 600 }}"
+                alt="{{ product.featured_image.alt | escape }}"
+                class="sincro-product-card__image"
+                loading="lazy"
+              />
+            {% endif %}
+            <button class="sincro-product-card__wishlist" aria-label="Add to wishlist">
+              <span class="material-symbols-outlined">favorite</span>
+            </button>
+          </div>
+          <div class="sincro-product-card__info">
+            <div class="sincro-product-card__details">
+              <h4 class="sincro-product-card__name">{{ product.title }}</h4>
+              <p class="sincro-product-card__meta">{{ product.metafields.custom.specs | default: product.type }}</p>
+            </div>
+            <span class="sincro-product-card__price">{{ product.price | money }}</span>
+          </div>
+          <a href="{{ product.url }}" class="sincro-product-card__add-btn">
+            View Product
+          </a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <!-- Placeholder cards when no collection selected -->
+      {% for i in (1..4) %}
+        <div class="sincro-product-card">
+          <div class="sincro-product-card__image-wrap sincro-product-card__placeholder">
+            <span class="material-symbols-outlined" style="font-size: 3rem; color: #94a3b8;">watch</span>
+          </div>
+          <div class="sincro-product-card__info">
+            <div class="sincro-product-card__details">
+              <h4 class="sincro-product-card__name">Product {{ i }}</h4>
+              <p class="sincro-product-card__meta">Select a collection</p>
+            </div>
+            <span class="sincro-product-card__price">$0.00</span>
+          </div>
+          <button class="sincro-product-card__add-btn">Add to Cart</button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sincro Featured",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Artisan Series"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Meticulously assembled by our master watchmakers, each piece in the Artisan Series tells a unique story of dedication and skill."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sincro Featured"
+    }
+  ]
+}
+{% endschema %}

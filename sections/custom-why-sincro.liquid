@@ -1,0 +1,107 @@
+<section class="sincro-why">
+  <div class="sincro-why__image-col">
+    <div class="sincro-why__image-wrap">
+      {% if section.settings.image %}
+        <img
+          src="{{ section.settings.image | image_url: width: 800 }}"
+          alt="{{ section.settings.image.alt | escape }}"
+          class="sincro-why__image"
+          loading="lazy"
+        />
+      {% endif %}
+    </div>
+    {% if section.settings.badge_number != blank %}
+      <div class="sincro-why__badge">
+        <span class="sincro-why__badge-number">{{ section.settings.badge_number }}</span>
+        <p class="sincro-why__badge-label">{{ section.settings.badge_label }}</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="sincro-why__content-col">
+    <h2 class="sincro-why__title">{{ section.settings.heading }}</h2>
+    <div class="sincro-why__features">
+      {% for block in section.blocks %}
+        {% if block.type == 'feature' %}
+          <div class="sincro-why__feature" {{ block.shopify_attributes }}>
+            <div class="sincro-why__feature-icon">
+              <span class="material-symbols-outlined" style="font-size: 1.875rem;">{{ block.settings.icon }}</span>
+            </div>
+            <div>
+              <h4 class="sincro-why__feature-title">{{ block.settings.title }}</h4>
+              <p class="sincro-why__feature-desc">{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sincro Why Us",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "badge_number",
+      "label": "Badge Number",
+      "default": "25"
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge Label",
+      "default": "Years of Heritage"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Sincro?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Material Icon Name",
+          "default": "precision_manufacturing",
+          "info": "Use Material Symbols icon names (e.g. precision_manufacturing, diamond, auto_fix)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Unmatched Precision"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Our movements are engineered to within 0.001mm of accuracy, ensuring your time is always perfect."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sincro Why Us",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "precision_manufacturing", "title": "Unmatched Precision", "description": "Our movements are engineered to within 0.001mm of accuracy, ensuring your time is always perfect." } },
+        { "type": "feature", "settings": { "icon": "diamond", "title": "Premium Materials", "description": "From Grade 5 Titanium to sapphire crystal, we only use the finest materials for longevity and luxury." } },
+        { "type": "feature", "settings": { "icon": "auto_fix", "title": "Lifetime Support", "description": "Every Sincro timepiece comes with a global lifetime warranty and dedicated servicing network." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

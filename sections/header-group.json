@@ -1,0 +1,50 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "custom_header": {
+      "type": "custom-header",
+      "blocks": {
+        "nav_1": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Colecciones",
+            "link": "shopify://collections"
+          }
+        },
+        "nav_2": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Hombre",
+            "link": ""
+          }
+        },
+        "nav_3": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Mujer",
+            "link": ""
+          }
+        }
+      },
+      "block_order": ["nav_1", "nav_2", "nav_3"],
+      "settings": {
+        "logo_image": "shopify://shop_images/Modern_Minimalist_Logo_for_Sinc.webp",
+        "logo_text": "Sincro",
+        "search_placeholder": "Buscar modelos..."
+      }
+    }
+  },
+  "order": [
+    "custom_header"
+  ]
+}
